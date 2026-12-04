@@ -1,0 +1,8 @@
+langs = ["es-419", "es", "de", "fr", "it", "ja", "ko", "nl", "pt-BR", "zh-Hans", "zh-Hant", "hi"]
+context = """DeezPDF is a friendly offline PDF reader for iPhone, iPad and Android. It keeps a local library of PDFs on the device (nothing is uploaded), reads page by page with swipes, saves your place, has a reflowable text mode, and can find free public-domain books from Internet Archive and Project Gutenberg.
+Tone: warm, plain, short words. Informal "you" where the language has it (du, tú, tu, je), polite neutral register for ja/ko/hi."""
+
+[glossary]
+"DeezPDF" = "keep"
+"deac.online" = "keep"
+"worldbuild.io" = "keep"

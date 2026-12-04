@@ -9,6 +9,7 @@ import { initNativeShell } from './lib/native-shell';
 import { isAndroid, isNativeApp } from './lib/platform';
 import { ReaderBackStack } from './lib/android-back';
 import type { LookupResult } from './lib/lookup/types';
+import { applyDocumentLocale, getLocale, t } from './i18n';
 
 const app = document.getElementById('app')!;
 let currentView: HTMLElement | null = null;
@@ -88,7 +89,7 @@ async function openPreviewReader(
       onAddToLibrary: async () => {
         const meta = await addLookupResultToLibrary(result);
         logger.info(`Added lookup preview to library: ${meta.name}`);
-        showLibrary({ tab: 'library', toast: `Added “${meta.name}” to your library` });
+        showLibrary({ tab: 'library', toast: t('toast.added', { name: meta.name }) });
       },
     },
   );
@@ -104,7 +105,8 @@ async function setupPWA() {
 }
 
 async function boot() {
-  logger.info('DeezPDF Reader starting');
+  applyDocumentLocale();
+  logger.info(`DeezPDF Reader starting (locale ${getLocale()})`);
   initDebugPanel(app);
   await initNativeShell();
   await setupPWA();

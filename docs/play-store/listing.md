@@ -19,6 +19,28 @@ Full description:
 
 > DeezPDF is a PDF reader with a local library. Read PDFs page-by-page like a Kindle, with swipe navigation and automatic progress saving. All your PDFs stay on your device — nothing is uploaded anywhere. Created by deac.online @ worldbuild.io
 
+## Translations
+
+Play listing text for every language lives in `store/play/<play-locale>/` (`title.txt` ≤30, `short_description.txt` ≤80, `full_description.txt` ≤4000, `release_notes.txt` ≤500). It is built from the App Store listing in `store/listing/<locale>/` (title = name, short description = subtitle), which `l10n listing store --source en-GB` translates with the settings in `l10n.toml`. The App Store wording mentioning iPhone/iPad is removed from the Play copy.
+
+| Play locale | App Store locale |
+|---|---|
+| en-GB | en-GB |
+| de-DE | de-DE |
+| es-419 | es-MX |
+| es-ES | es-ES |
+| fr-FR | fr-FR |
+| it-IT | it |
+| ja-JP | ja |
+| ko-KR | ko |
+| nl-NL | nl-NL |
+| pt-BR | pt-BR |
+| zh-CN | zh-Hans |
+| zh-TW | zh-Hant |
+| hi-IN | hi |
+
+The app itself follows the device language (`src/i18n`), and Android 13+ offers the same list in per-app language settings (`res/xml/locales_config.xml`).
+
 ## Store settings
 
 | Field | Value |

@@ -1,0 +1,1 @@
+Ein ganz neues Design, das freundlicher aussieht und sich angenehmer lesen lässt. Tippe auf die Seite, um alles auszublenden, außer deinem Buch. Aus Versehen etwas entfernt? Mach es einfach rückgängig. Außerdem haben wir einen Fehler behoben, durch den sich manche PDFs nicht erneut öffnen ließen, und viele Verbesserungen bei der Bedienungshilfe vorgenommen.

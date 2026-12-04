@@ -1,4 +1,6 @@
-export function createLoadingOverlay(message = 'One moment…'): HTMLElement {
+import { t } from '../i18n';
+
+export function createLoadingOverlay(message = t('common.oneMoment')): HTMLElement {
   const overlay = document.createElement('div');
   overlay.className = 'loading-overlay';
   overlay.setAttribute('role', 'status');

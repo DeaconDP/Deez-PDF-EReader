@@ -1,0 +1,1 @@
+DeezPDF é um leitor de PDF com biblioteca local. Leia seus PDFs página por página, como num Kindle, com navegação por toque e deslize e salvamento automático de onde você parou. Todos os seus PDFs ficam no seu aparelho — nada é enviado para lugar nenhum. Criado por deac.online @ worldbuild.io

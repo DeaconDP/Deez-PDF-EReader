@@ -2,6 +2,7 @@ import * as pdfjsLib from 'pdfjs-dist';
 import { AppError, ErrorCodes } from './errors';
 import { isPermanentPdfLoadError } from './error-recovery';
 import { logger } from './logger';
+import { t } from '../i18n';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -212,7 +213,7 @@ export class PdfRenderer {
       const content = await page.getTextContent();
       if (generation !== this.renderGeneration) return;
 
-      this.pageText = textFromContent(content) || 'No extractable text on this page.';
+      this.pageText = textFromContent(content) || t('reader.noText');
       this.baseFitFontSize = DEFAULT_TEXT_FONT_PX;
       this.textPanel.textContent = this.pageText;
       this.applyTextFontSize();

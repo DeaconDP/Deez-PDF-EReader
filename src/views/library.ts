@@ -30,6 +30,7 @@ import { onCreditClick } from '../components/debug-panel';
 import type { LookupResult } from '../lib/lookup/types';
 import { createToaster, type ToastHandle } from '../components/toast';
 import { createPendingRemovals } from '../lib/pending-removal';
+import { formatBytes, t } from '../i18n';
 
 export type LibraryTab = 'library' | 'find';
 
@@ -113,68 +114,65 @@ export function createLibraryView(
         <div class="library-toolbar">
           <div class="search-box">
             <span class="search-icon icon" aria-hidden="true">${sym.search}</span>
-            <input type="search" class="search-input" placeholder="Search your PDFs" aria-label="Search your PDFs" enterkeyhint="search" />
+            <input type="search" class="search-input" placeholder="${t('library.searchPlaceholder')}" aria-label="${t('library.searchPlaceholder')}" enterkeyhint="search" />
           </div>
         </div>
 
         <div class="library-controls">
           <button type="button" class="sort-filter-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sort-filter-sheet" hidden>
             <span class="icon" aria-hidden="true">${sym.sort}</span>
-            <span class="sort-filter-btn-label">Sort &amp; filter</span>
+            <span class="sort-filter-btn-label">${escapeHtml(t('library.sortFilter'))}</span>
             <span class="sort-filter-state" hidden></span>
           </button>
           <span class="library-count" aria-live="polite"></span>
         </div>
 
         <div class="content-scroll library-content">
-          <div class="pdf-list" role="list" aria-label="Your PDFs"></div>
+          <div class="pdf-list" role="list" aria-label="${t('library.listLabel')}"></div>
           <div class="empty-state hidden">
             <div class="empty-illustration" aria-hidden="true"></div>
-            <p class="empty-message">Your shelf is empty</p>
+            <p class="empty-message">${t('library.emptyTitle')}</p>
             <p class="empty-hint"></p>
             <div class="empty-actions">
               <button type="button" class="btn btn-primary empty-add-btn" aria-haspopup="dialog" aria-controls="add-sheet">
                 <span class="icon" aria-hidden="true">${sym.add}</span>
-                <span class="btn-label">Add a PDF</span>
+                <span class="btn-label">${t('library.addPdf')}</span>
               </button>
               <button type="button" class="btn btn-secondary empty-find-btn">
                 <span class="icon" aria-hidden="true">${sym.lookup}</span>
-                <span class="btn-label">Find a free book</span>
+                <span class="btn-label">${t('library.findFreeBook')}</span>
               </button>
               <button type="button" class="btn btn-secondary empty-clear-btn hidden">
                 <span class="icon" aria-hidden="true">${sym.refresh}</span>
-                <span class="btn-label">Show everything</span>
+                <span class="btn-label">${t('library.showEverything')}</span>
               </button>
             </div>
           </div>
           <footer class="app-footer">
-            <p class="privacy-note"><span class="icon" aria-hidden="true">${sym.sparkle}</span>Your PDFs stay on this device. Nothing is uploaded.</p>
-            <p class="credit">
-              Made by
-              <a href="https://deac.online" target="_blank" rel="noopener" class="credit-link">deac.online</a>
-              at
-              <a href="https://worldbuild.io" target="_blank" rel="noopener" class="credit-link">worldbuild.io</a>
-            </p>
+            <p class="privacy-note"><span class="icon" aria-hidden="true">${sym.sparkle}</span>${t('library.privacyNote')}</p>
+            <p class="credit">${escapeHtml(t('library.creditMadeBy', { author: '\u0001', studio: '\u0002' }))
+              .replace('\u0001', '<a href="https://deac.online" target="_blank" rel="noopener" class="credit-link">deac.online</a>')
+              .replace('\u0002', '<a href="https://worldbuild.io" target="_blank" rel="noopener" class="credit-link">worldbuild.io</a>')}</p>
           </footer>
         </div>
       </div>
 
       <div class="library-panel hidden" id="panel-find" role="tabpanel" aria-labelledby="tab-find" hidden></div>
 
-      <button type="button" class="btn btn-primary add-fab" aria-label="Add a PDF" aria-haspopup="dialog" aria-expanded="false" aria-controls="add-sheet" data-toast-floor hidden>
+      <button type="button" class="btn btn-primary add-fab" aria-label="${t('library.addPdf')}" aria-haspopup="dialog" aria-expanded="false" aria-controls="add-sheet" data-toast-floor hidden>
         <span class="icon" aria-hidden="true">${sym.add}</span>
-        <span class="btn-label">Add</span>
+        <span class="btn-label">${t('library.add')}</span>
       </button>
     </div>
 
-    <div class="tab-bar" role="tablist" aria-label="Library sections" data-toast-floor>
+    <div class="tab-bar" role="tablist" aria-label="${t('library.sectionsLabel')}" data-toast-floor>
       <button type="button" class="tab-bar-tab" role="tab" id="tab-library" aria-controls="panel-library" aria-selected="true" tabindex="0">
         <span class="tab-bar-icon" aria-hidden="true"><span class="icon">${sym.document}</span></span>
-        <span class="tab-bar-label">My Library</span>
+        <span class="tab-bar-label">${t('library.tabLibrary')}</span>
       </button>
       <button type="button" class="tab-bar-tab" role="tab" id="tab-find" aria-controls="panel-find" aria-selected="false" tabindex="-1">
         <span class="tab-bar-icon" aria-hidden="true"><span class="icon">${sym.lookup}</span></span>
-        <span class="tab-bar-label">Find Online</span>
+        <span class="tab-bar-label">${t('library.tabFind')}</span>
       </button>
     </div>
 
@@ -183,61 +181,61 @@ export function createLibraryView(
 
     <div class="sheet hidden" id="add-sheet" role="dialog" aria-modal="true" aria-labelledby="add-sheet-title">
       <div class="sheet-panel">
-        <h2 class="sheet-title" id="add-sheet-title">Add a PDF</h2>
+        <h2 class="sheet-title" id="add-sheet-title">${t('library.addPdf')}</h2>
         <div class="sheet-options">
           <button type="button" class="sheet-option add-from-files" aria-labelledby="add-files-label" aria-describedby="add-files-hint">
             <span class="sheet-option-icon" aria-hidden="true"><span class="icon">${sym.folder}</span></span>
             <span class="sheet-option-text">
-              <span class="sheet-option-label" id="add-files-label">From Files</span>
-              <span class="sheet-option-hint" id="add-files-hint">Pick PDFs saved on this device</span>
+              <span class="sheet-option-label" id="add-files-label">${t('add.fromFiles')}</span>
+              <span class="sheet-option-hint" id="add-files-hint">${t('add.fromFilesHint')}</span>
             </span>
           </button>
           <button type="button" class="sheet-option add-from-link" aria-labelledby="add-link-label" aria-describedby="add-link-hint">
             <span class="sheet-option-icon" aria-hidden="true"><span class="icon">${sym.link}</span></span>
             <span class="sheet-option-text">
-              <span class="sheet-option-label" id="add-link-label">From a link</span>
-              <span class="sheet-option-hint" id="add-link-hint">Paste a web link to a PDF</span>
+              <span class="sheet-option-label" id="add-link-label">${t('add.fromLink')}</span>
+              <span class="sheet-option-hint" id="add-link-hint">${t('add.fromLinkHint')}</span>
             </span>
           </button>
         </div>
-        <button type="button" class="btn btn-ghost sheet-close-btn">Cancel</button>
+        <button type="button" class="btn btn-ghost sheet-close-btn">${t('common.cancel')}</button>
       </div>
     </div>
 
     <div class="sheet hidden" id="sort-filter-sheet" role="dialog" aria-modal="true" aria-labelledby="sort-filter-title">
       <div class="sheet-panel">
-        <h2 class="sheet-title" id="sort-filter-title">Sort &amp; filter</h2>
+        <h2 class="sheet-title" id="sort-filter-title">${escapeHtml(t('library.sortFilter'))}</h2>
         <div class="sheet-group" role="radiogroup" aria-labelledby="sort-group-label" data-pref="sort">
-          <p class="sheet-group-label" id="sort-group-label">Sort by</p>
-          ${SORT_OPTIONS.map((o) => radioOption(o.value, o.label)).join('')}
+          <p class="sheet-group-label" id="sort-group-label">${t('sort.by')}</p>
+          ${SORT_OPTIONS.map((o) => radioOption(o.value, t(o.labelKey))).join('')}
         </div>
         <div class="sheet-group" role="radiogroup" aria-labelledby="filter-group-label" data-pref="filter">
-          <p class="sheet-group-label" id="filter-group-label">Show</p>
-          ${FILTER_OPTIONS.map((o) => radioOption(o.value, o.label)).join('')}
+          <p class="sheet-group-label" id="filter-group-label">${t('sort.show')}</p>
+          ${FILTER_OPTIONS.map((o) => radioOption(o.value, t(o.labelKey))).join('')}
         </div>
-        <button type="button" class="btn btn-primary sheet-close-btn">Done</button>
+        <button type="button" class="btn btn-primary sheet-close-btn">${t('common.done')}</button>
       </div>
     </div>
 
     <div class="download-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="download-dialog-title" aria-describedby="download-dialog-hint">
       <div class="download-dialog-panel">
         <div class="download-dialog-header">
-          <h2 id="download-dialog-title" class="download-dialog-title">Add from a link</h2>
-          <button type="button" class="btn-icon download-close-btn" aria-label="Close">
+          <h2 id="download-dialog-title" class="download-dialog-title">${t('add.linkTitle')}</h2>
+          <button type="button" class="btn-icon download-close-btn" aria-label="${t('common.close')}">
             <span class="icon" aria-hidden="true">${sym.close}</span>
           </button>
         </div>
-        <p class="download-dialog-hint" id="download-dialog-hint">Paste a link that goes straight to a PDF (it usually ends in .pdf).</p>
+        <p class="download-dialog-hint" id="download-dialog-hint">${t('add.linkHint')}</p>
         <label class="download-url-label">
-          <span class="control-text">PDF link</span>
+          <span class="control-text">${t('add.linkLabel')}</span>
           <input type="url" class="download-url-input" placeholder="https://example.com/book.pdf" autocomplete="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" />
         </label>
         <p class="download-save-hint hidden"></p>
         <div class="download-dialog-actions">
-          <button type="button" class="btn btn-ghost download-cancel-btn">Cancel</button>
+          <button type="button" class="btn btn-ghost download-cancel-btn">${t('common.cancel')}</button>
           <button type="button" class="btn btn-primary download-submit-btn">
             <span class="icon" aria-hidden="true">${sym.add}</span>
-            <span class="btn-label">Add</span>
+            <span class="btn-label">${t('library.add')}</span>
           </button>
         </div>
       </div>
@@ -327,18 +325,18 @@ export function createLibraryView(
       if (tornDown) return;
       void refresh();
       showToast(
-        name ? `We couldn’t remove “${name}”, so it’s still on your shelf.` : friendlyError(err),
+        name ? t('toast.removeFailed', { name }) : friendlyError(err),
         { isError: true },
       );
     },
   });
 
   function offerUndo(id: string, name: string | undefined) {
-    const handle = showToast(name ? `Removed “${name}”` : 'Removed it from your library', {
+    const handle = showToast(name ? t('toast.removed', { name }) : t('toast.removedUnnamed'), {
       duration: null, // the removal's own clock decides when it goes
       action: {
-        label: 'Undo',
-        accessibleLabel: name ? `Undo removing “${name}”` : 'Undo remove',
+        label: t('common.undo'),
+        accessibleLabel: name ? t('toast.undoRemove', { name }) : t('toast.undoRemoveUnnamed'),
         onAction: () => void undoRemoval(id),
       },
       onPauseChange: (paused) => (paused ? removals.pause(id) : removals.resume(id)),
@@ -373,7 +371,7 @@ export function createLibraryView(
     await applyQuery();
     if (tornDown) return;
     focusCard(id);
-    showToast(name ? `“${name}” is back on your shelf` : 'It’s back on your shelf');
+    showToast(name ? t('toast.restored', { name }) : t('toast.restoredUnnamed'));
   }
 
   function focusCard(id: string): boolean {
@@ -669,7 +667,8 @@ export function createLibraryView(
         radio.tabIndex = on ? 0 : -1;
       });
     });
-    const filterLabel = FILTER_OPTIONS.find((o) => o.value === shownPrefs.filter)?.label ?? '';
+    const filterOption = FILTER_OPTIONS.find((o) => o.value === shownPrefs.filter);
+    const filterLabel = filterOption ? t(filterOption.labelKey) : '';
     const filtered = shownPrefs.filter !== DEFAULT_LIBRARY_PREFS.filter;
     sortFilterState.hidden = !filtered;
     sortFilterState.textContent = filtered ? filterLabel : '';
@@ -737,7 +736,7 @@ export function createLibraryView(
     downloadUrlInput.value = '';
     downloadSaveHint.classList.add('hidden');
     if (supportsSaveFilePicker()) {
-      downloadSaveHint.textContent = 'You’ll pick where to save a copy first, then it joins your library.';
+      downloadSaveHint.textContent = t('add.saveHint');
       downloadSaveHint.classList.remove('hidden');
     }
     downloadDialog.classList.remove('hidden');
@@ -755,20 +754,20 @@ export function createLibraryView(
   async function submitDownload() {
     const url = downloadUrlInput.value.trim();
     if (!url) {
-      showToast('Paste a PDF link first.', { isError: true });
+      showToast(t('toast.pasteLinkFirst'), { isError: true });
       downloadUrlInput.focus();
       return;
     }
 
     closeDownloadDialog();
-    const hideLoading = showLoading(view, 'Adding to your library…');
+    const hideLoading = showLoading(view, t('add.adding'));
     try {
       const { meta, savedToDisk } = await downloadAndAddPdf(url);
       await refresh();
       if (savedToDisk) {
-        showToast(`Saved a copy and added “${meta.name}” to your library`);
+        showToast(t('toast.savedAndAdded', { name: meta.name }));
       } else {
-        showToast(`Added “${meta.name}” to your library`);
+        showToast(t('toast.added', { name: meta.name }));
       }
     } catch (err) {
       const cancelled = errorDetailOf(err) === 'Save cancelled';
@@ -805,14 +804,14 @@ export function createLibraryView(
       emptyFindBtn.classList.toggle('hidden', !libraryEmpty);
       emptyClearBtn.classList.toggle('hidden', libraryEmpty);
       if (libraryEmpty) {
-        emptyMessage.textContent = 'Your shelf is empty';
-        emptyHint.textContent = 'Add a PDF from Files or a link, or find a free classic online.';
+        emptyMessage.textContent = t('library.emptyTitle');
+        emptyHint.textContent = t('library.emptyHint');
       } else if (hasQuery && !hasFilter) {
-        emptyMessage.textContent = 'No titles match that';
-        emptyHint.textContent = 'Check the spelling, or try a shorter word.';
+        emptyMessage.textContent = t('library.noMatchTitle');
+        emptyHint.textContent = t('library.noMatchHint');
       } else {
-        emptyMessage.textContent = 'Nothing here right now';
-        emptyHint.textContent = 'No PDFs match your search and filter.';
+        emptyMessage.textContent = t('library.nothingTitle');
+        emptyHint.textContent = t('library.nothingHint');
       }
       emptyHint.classList.remove('hidden');
       return;
@@ -822,9 +821,10 @@ export function createLibraryView(
     pdfList.classList.remove('hidden');
     panelLibrary.classList.remove('library-panel--empty');
 
-    const countLabel =
-      hasQuery || hasFilter ? `${items.length} of ${shelfCount}` : `${items.length}`;
-    libraryCount.textContent = `${countLabel} PDF${shelfCount === 1 ? '' : 's'}`;
+    libraryCount.textContent =
+      hasQuery || hasFilter
+        ? t('library.countFiltered', { shown: items.length, count: shelfCount })
+        : t('library.count', { count: items.length });
 
     items.forEach((pdf, index) => {
       const card = document.createElement('div');
@@ -835,11 +835,11 @@ export function createLibraryView(
       const menuId = ++menuSeq;
       let status = '';
       if (unread) {
-        status = `<span class="pdf-badge pdf-badge-new">New</span>`;
+        status = `<span class="pdf-badge pdf-badge-new">${t('card.new')}</span>`;
       } else if (finished) {
-        status = `<span class="pdf-badge pdf-badge-done"><span class="icon" aria-hidden="true">${sym.check}</span>Finished</span>`;
+        status = `<span class="pdf-badge pdf-badge-done"><span class="icon" aria-hidden="true">${sym.check}</span>${t('card.finished')}</span>`;
       } else if (pdf.totalPages > 0) {
-        status = `<span class="pdf-progress-text">Page ${pdf.currentPage} of ${pdf.totalPages}</span>`;
+        status = `<span class="pdf-progress-text">${t('card.pageOf', { page: pdf.currentPage, total: pdf.totalPages })}</span>`;
       }
 
       card.className = `pdf-card${unread ? ' pdf-card-unread' : ''}`;
@@ -857,15 +857,15 @@ export function createLibraryView(
           </span>
         </button>
         <div class="pdf-card-actions">
-          <button type="button" class="btn-icon pdf-more-btn" id="pdf-more-${menuId}" aria-haspopup="menu" aria-expanded="false" aria-controls="pdf-menu-${menuId}" aria-label="More options for ${name}">
+          <button type="button" class="btn-icon pdf-more-btn" id="pdf-more-${menuId}" aria-haspopup="menu" aria-expanded="false" aria-controls="pdf-menu-${menuId}" aria-label="${escapeHtml(t('card.moreOptions', { name: pdf.name }))}">
             <span class="icon" aria-hidden="true">${sym.more}</span>
           </button>
           <div class="pdf-card-menu" id="pdf-menu-${menuId}" role="menu" aria-labelledby="pdf-more-${menuId}" hidden>
             <button type="button" class="pdf-card-menu-item rename-btn" role="menuitem" tabindex="-1">
-              <span class="icon" aria-hidden="true">${sym.edit}</span><span>Rename</span>
+              <span class="icon" aria-hidden="true">${sym.edit}</span><span>${t('card.rename')}</span>
             </button>
             <button type="button" class="pdf-card-menu-item pdf-card-menu-item-danger remove-btn" role="menuitem" tabindex="-1">
-              <span class="icon" aria-hidden="true">${sym.remove}</span><span>Remove</span>
+              <span class="icon" aria-hidden="true">${sym.remove}</span><span>${t('card.remove')}</span>
             </button>
           </div>
         </div>
@@ -896,7 +896,7 @@ export function createLibraryView(
     input.type = 'text';
     input.className = 'pdf-name-input';
     input.value = pdf.name;
-    input.setAttribute('aria-label', `Rename ${pdf.name}`);
+    input.setAttribute('aria-label', t('card.renameLabel', { name: pdf.name }));
     nameEl.replaceWith(input);
     input.focus();
     input.select();
@@ -914,12 +914,12 @@ export function createLibraryView(
         const nextName = input.value.trim();
         if (!nextName) {
           span.textContent = pdf.name;
-          showToast('Give it a name first.', { isError: true });
+          showToast(t('toast.nameFirst'), { isError: true });
         } else if (nextName !== pdf.name) {
           try {
             await renamePdf(pdf.id, nextName);
             span.textContent = nextName;
-            showToast('Renamed');
+            showToast(t('toast.renamed'));
             await refresh();
             if (fromKeyboard) focusCard(pdf.id);
             return;
@@ -994,17 +994,17 @@ export function createLibraryView(
 
   fileInput.addEventListener('change', async () => {
     if (!fileInput.files?.length) return;
-    const hideLoading = showLoading(view, 'Adding to your library…');
+    const hideLoading = showLoading(view, t('add.adding'));
     try {
       const added = await addPdfFiles(fileInput.files);
       await refresh();
       if (added.length === 0) {
-        showToast('That wasn’t a PDF. Pick a file that ends in .pdf.', { isError: true });
+        showToast(t('toast.notPdf'), { isError: true });
       } else {
         showToast(
           added.length === 1
-            ? `Added “${added[0].name}” to your library`
-            : `Added ${added.length} PDFs to your library`,
+            ? t('toast.added', { name: added[0].name })
+            : t('toast.addedMany', { count: added.length }),
         );
       }
     } catch (err) {
@@ -1060,7 +1060,7 @@ export function createLibraryView(
     } else {
       // Already gone from storage: nothing to undo.
       void removals.commit(removeOnOpen);
-      showToast('Removed it from your library');
+      showToast(t('toast.removedUnnamed'));
     }
   });
   if (options?.toast) showToast(options.toast);
@@ -1072,15 +1072,9 @@ function openLabel(pdf: PdfMeta): string {
   const unread = pdf.lastOpened === 0;
   const finished = pdf.totalPages > 0 && pdf.currentPage >= pdf.totalPages;
   let status = '';
-  if (unread) status = 'New';
-  else if (finished) status = 'Finished';
-  else if (pdf.totalPages > 0) status = `Page ${pdf.currentPage} of ${pdf.totalPages}`;
-  return [`Open ${pdf.name}`, status, formatBytes(pdf.size)].filter(Boolean).join(', ');
-}
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  if (unread) status = t('card.new');
+  else if (finished) status = t('card.finished');
+  else if (pdf.totalPages > 0) status = t('card.pageOf', { page: pdf.currentPage, total: pdf.totalPages });
+  return [t('card.open', { name: pdf.name }), status, formatBytes(pdf.size)].filter(Boolean).join(', ');
 }
 

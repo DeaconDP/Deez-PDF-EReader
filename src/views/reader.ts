@@ -10,6 +10,7 @@ import { loadReaderPrefs, saveReaderPrefs, type TextTheme } from '../lib/reader-
 import { showLoading } from '../components/loading';
 import { createToaster } from '../components/toast';
 import { sym } from '../lib/symbols';
+import { formatNumber, t } from '../i18n';
 
 export type ReaderInput =
   | { mode: 'library'; pdfId: string }
@@ -37,94 +38,94 @@ export type ReaderView = {
 export function createReaderView(input: ReaderInput, callbacks: ReaderCallbacks): ReaderView {
   const isPreview = input.mode === 'preview';
   const pdfId = input.mode === 'library' ? input.pdfId : `preview:${input.resultId}`;
-  const backLabel = isPreview ? 'Back to results' : 'Back to library';
+  const backLabel = isPreview ? t('reader.backToResults') : t('reader.backToLibrary');
 
   const view = document.createElement('div');
   view.className = 'view reader-view';
 
   view.innerHTML = `
-    <button type="button" class="reader-show-chrome" hidden>Show controls</button>
+    <button type="button" class="reader-show-chrome" hidden>${t('reader.showControls')}</button>
     <p class="visually-hidden reader-announcer" role="status" aria-live="polite"></p>
     <header class="reader-header reader-chrome">
       <button type="button" class="btn-icon btn-back back-btn" aria-label="${backLabel}">
         <span class="icon" aria-hidden="true">${sym.back}</span>
-        <span class="btn-back-label" aria-hidden="true">${isPreview ? 'Results' : 'Library'}</span>
+        <span class="btn-back-label" aria-hidden="true">${isPreview ? t('reader.results') : t('reader.library')}</span>
       </button>
       <div class="reader-heading">
-        <h1 class="pdf-title">Loading…</h1>
-        ${isPreview ? '<span class="reader-preview-tag">Preview · not saved yet</span>' : ''}
+        <h1 class="pdf-title">${t('reader.loading')}</h1>
+        ${isPreview ? `<span class="reader-preview-tag">${t('reader.previewTag')}</span>` : ''}
       </div>
       <div class="reader-toolbar">
         ${
           isPreview
-            ? `<button class="btn btn-primary btn-small reader-add-btn" type="button" aria-label="Add to library">
+            ? `<button class="btn btn-primary btn-small reader-add-btn" type="button" aria-label="${t('reader.addToLibrary')}">
             <span class="icon" aria-hidden="true">${sym.add}</span>
-            <span class="btn-label">Add</span>
+            <span class="btn-label">${t('library.add')}</span>
           </button>`
             : ''
         }
         <div class="reader-toolbar-secondary">
-          <button type="button" class="btn-icon text-mode-btn" aria-pressed="false" aria-label="Text mode">
+          <button type="button" class="btn-icon text-mode-btn" aria-pressed="false" aria-label="${t('reader.textMode')}">
             <span class="icon" aria-hidden="true">${sym.text}</span>
           </button>
           <div class="font-size-controls" hidden>
-            <button type="button" class="btn-icon font-decrease-btn" aria-label="Smaller text">
+            <button type="button" class="btn-icon font-decrease-btn" aria-label="${t('reader.smallerText')}">
               <span class="icon" aria-hidden="true">${sym.fontDecrease}</span>
             </button>
-            <button type="button" class="btn-icon font-increase-btn" aria-label="Larger text">
+            <button type="button" class="btn-icon font-increase-btn" aria-label="${t('reader.largerText')}">
               <span class="icon" aria-hidden="true">${sym.fontIncrease}</span>
             </button>
           </div>
-          <button type="button" class="btn-icon text-theme-btn" hidden aria-pressed="false" aria-label="Dark page">
+          <button type="button" class="btn-icon text-theme-btn" hidden aria-pressed="false" aria-label="${t('reader.darkPage')}">
             <span class="icon text-theme-icon" aria-hidden="true">${sym.darkMode}</span>
           </button>
         </div>
-        <button type="button" class="btn-icon reader-hide-chrome-btn" aria-label="Hide controls">
+        <button type="button" class="btn-icon reader-hide-chrome-btn" aria-label="${t('reader.hideControls')}">
           <span class="icon" aria-hidden="true">${HIDE_CONTROLS_ICON}</span>
         </button>
         <div class="reader-toolbar-overflow">
-          <button type="button" class="btn-icon reader-overflow-btn" aria-expanded="false" aria-haspopup="menu" aria-label="Reading options">
+          <button type="button" class="btn-icon reader-overflow-btn" aria-expanded="false" aria-haspopup="menu" aria-label="${t('reader.options')}">
             <span class="icon" aria-hidden="true">${sym.more}</span>
           </button>
-          <div class="reader-overflow-menu hidden" role="menu" aria-label="Reading options">
+          <div class="reader-overflow-menu hidden" role="menu" aria-label="${t('reader.options')}">
             <button type="button" class="reader-overflow-item reader-overflow-text-mode" role="menuitemcheckbox" aria-checked="false">
               <span class="icon" aria-hidden="true">${sym.text}</span>
-              <span class="reader-overflow-label">Text mode</span>
+              <span class="reader-overflow-label">${t('reader.textMode')}</span>
               <span class="reader-overflow-check icon" aria-hidden="true">${sym.check}</span>
             </button>
             <button type="button" class="reader-overflow-item reader-overflow-font-decrease" role="menuitem" hidden>
               <span class="icon" aria-hidden="true">${sym.fontDecrease}</span>
-              <span class="reader-overflow-label">Smaller text</span>
+              <span class="reader-overflow-label">${t('reader.smallerText')}</span>
             </button>
             <button type="button" class="reader-overflow-item reader-overflow-font-increase" role="menuitem" hidden>
               <span class="icon" aria-hidden="true">${sym.fontIncrease}</span>
-              <span class="reader-overflow-label">Larger text</span>
+              <span class="reader-overflow-label">${t('reader.largerText')}</span>
             </button>
             <button type="button" class="reader-overflow-item reader-overflow-theme" role="menuitem" hidden>
               <span class="icon reader-overflow-theme-icon" aria-hidden="true">${sym.darkMode}</span>
-              <span class="reader-overflow-label">Dark page</span>
+              <span class="reader-overflow-label">${t('reader.darkPage')}</span>
             </button>
           </div>
         </div>
       </div>
     </header>
-    <div class="reader-progress reader-chrome" role="progressbar" aria-label="Reading progress" aria-valuemin="1" aria-valuenow="1" aria-valuemax="1" hidden>
+    <div class="reader-progress reader-chrome" role="progressbar" aria-label="${t('reader.progress')}" aria-valuemin="1" aria-valuenow="1" aria-valuemax="1" hidden>
       <div class="reader-progress-fill"></div>
     </div>
     <p class="reader-tips reader-chrome" hidden></p>
     <div class="reader-canvas-container">
       <div class="reader-canvas-wrapper">
-        <canvas class="reader-canvas" role="img" aria-label="Page"></canvas>
+        <canvas class="reader-canvas" role="img" aria-label="${t('reader.page')}"></canvas>
         <div class="reader-text-panel" hidden></div>
       </div>
     </div>
-    <nav class="reader-bottom-bar reader-chrome" aria-label="Pages">
+    <nav class="reader-bottom-bar reader-chrome" aria-label="${t('reader.pages')}">
       <div class="reader-toolbar-nav">
-        <button type="button" class="btn btn-secondary btn-page prev-btn" aria-label="Previous page">
+        <button type="button" class="btn btn-secondary btn-page prev-btn" aria-label="${t('reader.prevPage')}">
           <span class="icon" aria-hidden="true">${sym.prev}</span>
         </button>
         <span class="page-indicator" aria-live="polite">1 / 1</span>
-        <button type="button" class="btn btn-primary btn-page next-btn" aria-label="Next page">
+        <button type="button" class="btn btn-primary btn-page next-btn" aria-label="${t('reader.nextPage')}">
           <span class="icon" aria-hidden="true">${sym.next}</span>
         </button>
       </div>
@@ -165,9 +166,9 @@ export function createReaderView(input: ReaderInput, callbacks: ReaderCallbacks)
 
   const isTouch = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
   const PAGE_MODE_TIPS = isTouch
-    ? 'Swipe to turn pages · pinch to zoom'
-    : 'Arrow keys turn pages · pinch or scroll to zoom';
-  const TEXT_MODE_TIPS = 'Text size and page colour are in the options menu';
+    ? t('reader.tipsTouch')
+    : t('reader.tipsPointer');
+  const TEXT_MODE_TIPS = t('reader.tipsText');
 
   // Each tip shows once only: it's marked seen as soon as it is on screen
   // after a successful load, stays up for that reading session, and goes away
@@ -225,7 +226,7 @@ export function createReaderView(input: ReaderInput, callbacks: ReaderCallbacks)
     // The stage carries the paper colour too, so text mode is full-bleed paper.
     view.classList.toggle('text-theme-dark', theme === 'dark');
     view.classList.toggle('text-theme-light', theme === 'light');
-    const themeLabel = theme === 'dark' ? 'Light page' : 'Dark page';
+    const themeLabel = theme === 'dark' ? t('reader.lightPage') : t('reader.darkPage');
     const themeIcon = theme === 'dark' ? sym.lightMode : sym.darkMode;
     textThemeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
     textThemeBtn.setAttribute('aria-label', themeLabel);
@@ -242,9 +243,9 @@ export function createReaderView(input: ReaderInput, callbacks: ReaderCallbacks)
   applyTextTheme(textTheme);
 
   function updatePageProgress(page: number, total: number): void {
-    pageIndicator.textContent = `${page} / ${total}`;
-    pageIndicator.setAttribute('aria-label', `Page ${page} of ${total}`);
-    canvas.setAttribute('aria-label', `Page ${page} of ${total}. Turn on Text mode in Reading options to have it read aloud.`);
+    pageIndicator.textContent = `${formatNumber(page)} / ${formatNumber(total)}`;
+    pageIndicator.setAttribute('aria-label', t('reader.pageOf', { page, total }));
+    canvas.setAttribute('aria-label', t('reader.canvasLabel', { page, total }));
     const focused = document.activeElement;
     prevBtn.disabled = page <= 1;
     nextBtn.disabled = total > 0 && page >= total;
@@ -289,8 +290,8 @@ export function createReaderView(input: ReaderInput, callbacks: ReaderCallbacks)
     const label = addLibraryBtn.querySelector('.btn-label');
     addLibraryBtn.disabled = true;
     addLibraryBtn.setAttribute('aria-busy', 'true');
-    if (label) label.textContent = 'Adding…';
-    addLibraryBtn.setAttribute('aria-label', 'Adding to library');
+    if (label) label.textContent = t('reader.adding');
+    addLibraryBtn.setAttribute('aria-label', t('reader.addingToLibrary'));
     try {
       await callbacks.onAddToLibrary();
     } catch (err) {
@@ -298,8 +299,8 @@ export function createReaderView(input: ReaderInput, callbacks: ReaderCallbacks)
       showToast(friendlyError(err), { isError: true });
       addLibraryBtn.disabled = false;
       addLibraryBtn.removeAttribute('aria-busy');
-      if (label) label.textContent = 'Add';
-      addLibraryBtn.setAttribute('aria-label', 'Add to library');
+      if (label) label.textContent = t('library.add');
+      addLibraryBtn.setAttribute('aria-label', t('reader.addToLibrary'));
     }
   });
 
@@ -451,7 +452,7 @@ export function createReaderView(input: ReaderInput, callbacks: ReaderCallbacks)
     if (hidden && focusWasInChrome) showChromeBtn.focus();
     if (!hidden && focusWasOnShow) hideChromeBtn.focus();
     if (options.announce !== false) {
-      announce(hidden ? 'Controls hidden. Tap the page to show them.' : 'Controls shown.');
+      announce(hidden ? t('reader.controlsHidden') : t('reader.controlsShown'));
     }
   }
 
@@ -620,18 +621,18 @@ export function createReaderView(input: ReaderInput, callbacks: ReaderCallbacks)
     let hint = '';
     if (permanent && !isPreview) {
       hint = unreadable
-        ? 'Remove it from your library, then add the file again.'
-        : 'If you have a working copy, remove this one and add it again.';
+        ? t('reader.errorHintUnreadable')
+        : t('reader.errorHintDamaged');
     }
 
     const primaryAction = canRemove
       ? `<button type="button" class="btn btn-secondary btn-remove remove-error-btn">
-          <span class="icon" aria-hidden="true">${sym.remove}</span><span class="btn-label">Remove from library</span>
+          <span class="icon" aria-hidden="true">${sym.remove}</span><span class="btn-label">${t('reader.removeFromLibrary')}</span>
         </button>`
       : permanent
         ? ''
         : `<button type="button" class="btn btn-primary retry-btn">
-          <span class="icon" aria-hidden="true">${sym.refresh}</span><span class="btn-label">Try again</span>
+          <span class="icon" aria-hidden="true">${sym.refresh}</span><span class="btn-label">${t('reader.tryAgain')}</span>
         </button>`;
     const backClass = primaryAction ? 'btn-secondary' : 'btn-primary';
 
@@ -640,7 +641,7 @@ export function createReaderView(input: ReaderInput, callbacks: ReaderCallbacks)
     box.setAttribute('role', 'alert');
     box.innerHTML = `
       <div class="error-illustration" aria-hidden="true">${pageBuddy('sad', 120)}</div>
-      <h2 class="error-title">We couldn’t open this one</h2>
+      <h2 class="error-title">${t('reader.errorTitle')}</h2>
       <p class="error-detail">${escapeHtml(friendlyError(err))}</p>
       ${hint ? `<p class="error-hint">${escapeHtml(hint)}</p>` : ''}
       <div class="error-actions">
@@ -684,7 +685,7 @@ export function createReaderView(input: ReaderInput, callbacks: ReaderCallbacks)
     if (errorShown) return;
     documentReady = false;
     readerTips.hidden = true;
-    const hideLoading = showLoading(view, isPreview ? 'Fetching the preview…' : 'Opening your PDF…');
+    const hideLoading = showLoading(view, isPreview ? t('reader.fetchingPreview') : t('reader.opening'));
     canvas.classList.remove('rendered');
     textPanel.classList.remove('rendered');
     try {

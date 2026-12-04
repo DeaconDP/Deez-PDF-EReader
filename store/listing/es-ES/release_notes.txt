@@ -1,0 +1,1 @@
+Estrenamos un diseño nuevo, más amable y más fácil de leer. Toca la página para ocultarlo todo menos tu libro. ¿Has eliminado algo por error? Ahora puedes deshacerlo. Hemos corregido un fallo que impedía volver a abrir algunos PDF, y además hemos mejorado mucho la accesibilidad.

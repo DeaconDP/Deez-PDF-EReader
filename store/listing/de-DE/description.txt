@@ -1,0 +1,1 @@
+DeezPDF ist ein PDF-Reader mit eigener Bibliothek auf deinem Gerät. Lies deine PDFs Seite für Seite wie auf einem Kindle: mit Wischen zum Blättern und automatischem Speichern deines Fortschritts. Alle deine PDFs bleiben auf deinem Gerät – es wird nichts hochgeladen. Entwickelt von deac.online @ worldbuild.io

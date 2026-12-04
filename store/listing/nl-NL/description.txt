@@ -1,0 +1,1 @@
+DeezPDF is een PDF-lezer met een eigen bibliotheek op je toestel. Lees je PDF's pagina voor pagina, zoals op een Kindle, met veegbewegingen en automatisch bewaarde leesvoortgang. Al je PDF's blijven op je eigen toestel: er wordt niets geüpload. Gemaakt door deac.online @ worldbuild.io

@@ -1,3 +1,5 @@
+import { t, type MessageKey } from '../i18n/index.ts';
+
 export const ErrorCodes = {
   LCH_001: 'ERR-LCH-001',
   LCH_002: 'ERR-LCH-002',
@@ -64,32 +66,33 @@ export function formatError(err: unknown): string {
 }
 
 /**
- * Plain-language messages for people. Error codes and raw details stay in the
- * log (`formatError`) and in the debug panel; screens and toasts use these.
+ * Plain-language messages for people, translated (see src/i18n). Error codes
+ * and raw details stay in the log (`formatError`) and in the debug panel;
+ * screens and toasts use these.
  */
-const friendlyMessages: Record<ErrorCode, string> = {
-  'ERR-LCH-001': 'Node.js is needed to run DeezPDF on this computer.',
-  'ERR-LCH-002': 'DeezPDF couldn’t start its local server.',
-  'ERR-LIB-001': 'That file couldn’t be read. Is it a PDF?',
-  'ERR-LIB-002': 'Adding a whole folder isn’t supported here. Use Add, then pick the PDFs themselves.',
-  'ERR-LIB-003': 'That link didn’t give us a PDF. Check it ends in .pdf and try again.',
-  'ERR-LIB-004': 'Choosing a save location isn’t supported here.',
-  'ERR-LKP-001': 'Search didn’t work this time. Check your connection and try again.',
-  'ERR-LKP-002': 'No PDFs found for that search.',
-  'ERR-LKP-003': 'That preview didn’t load. Try another result.',
-  'ERR-PDF-001': 'This PDF couldn’t be opened. It may be damaged or protected.',
-  'ERR-PDF-002': 'This page didn’t draw properly. Try turning the page.',
-  'ERR-PDF-003': 'The saved copy of this PDF can’t be read any more. Remove it and add it again.',
-  'ERR-DB-001': 'We couldn’t save that on this device. Free up some space and try again.',
+const friendlyMessages: Record<ErrorCode, MessageKey> = {
+  'ERR-LCH-001': 'error.LCH_001',
+  'ERR-LCH-002': 'error.LCH_002',
+  'ERR-LIB-001': 'error.LIB_001',
+  'ERR-LIB-002': 'error.LIB_002',
+  'ERR-LIB-003': 'error.LIB_003',
+  'ERR-LIB-004': 'error.LIB_004',
+  'ERR-LKP-001': 'error.LKP_001',
+  'ERR-LKP-002': 'error.LKP_002',
+  'ERR-LKP-003': 'error.LKP_003',
+  'ERR-PDF-001': 'error.PDF_001',
+  'ERR-PDF-002': 'error.PDF_002',
+  'ERR-PDF-003': 'error.PDF_003',
+  'ERR-DB-001': 'error.DB_001',
 };
 
 /** Specific validation messages that are already friendly, keyed by AppError detail. */
-const friendlyDetails: Record<string, string> = {
-  'name cannot be empty': 'Give it a name first.',
-  'Save cancelled': 'Cancelled, so nothing was added.',
-  'URL is required': 'Paste a PDF link first.',
-  'Invalid URL': 'That doesn’t look like a web link. It should start with https://',
-  'Only http and https URLs are supported': 'That doesn’t look like a web link. It should start with https://',
+const friendlyDetails: Record<string, MessageKey> = {
+  'name cannot be empty': 'error.nameEmpty',
+  'Save cancelled': 'error.saveCancelled',
+  'URL is required': 'error.urlRequired',
+  'Invalid URL': 'error.invalidUrl',
+  'Only http and https URLs are supported': 'error.invalidUrl',
 };
 
 /** The technical detail after the base message, e.g. "HTTP 401" for ERR-LIB-003. */
@@ -100,26 +103,26 @@ export function errorDetailOf(err: unknown): string {
 
 function friendlyDownloadError(detail: string): string | undefined {
   const status = /^HTTP (\d{3})/.exec(detail)?.[1];
-  if (status === '401' || status === '403') return 'That file is private or needs a login, so it can’t be downloaded.';
-  if (status === '404') return 'Nothing is at that link any more. Check it and try again.';
-  if (status) return `That site said no (error ${status}). Try again later.`;
-  if (/not a (valid )?PDF/i.test(detail)) return friendlyMessages['ERR-LIB-003'];
+  if (status === '401' || status === '403') return t('error.private');
+  if (status === '404') return t('error.notFound');
+  if (status) return t('error.httpStatus', { status });
+  if (/not a (valid )?PDF/i.test(detail)) return t(friendlyMessages['ERR-LIB-003']);
   if (friendlyDetails[detail]) return undefined;
-  return 'We couldn’t reach that link. Check your connection and try again.';
+  return t('error.unreachable');
 }
 
 export function friendlyError(err: unknown): string {
   if (err instanceof AppError) {
     const detail = errorDetailOf(err);
     // A load that failed for a passing reason (memory, worker) isn't "damaged".
-    if (err.code === 'ERR-PDF-001' && !err.permanent) return 'This PDF didn’t open this time. Try again.';
+    if (err.code === 'ERR-PDF-001' && !err.permanent) return t('error.pdfRetry');
     if (err.code === 'ERR-LIB-003') {
       const download = friendlyDownloadError(detail);
       if (download) return download;
     }
-    return friendlyDetails[detail] ?? friendlyMessages[err.code];
+    return t(friendlyDetails[detail] ?? friendlyMessages[err.code]);
   }
-  return 'Something went wrong. Please try again.';
+  return t('error.generic');
 }
 
 export function errorCodeOf(err: unknown): ErrorCode | undefined {

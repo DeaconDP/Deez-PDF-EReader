@@ -1,0 +1,1 @@
+DeezPDF 是一款附有本機書庫的 PDF 閱讀器。像 Kindle 一樣一頁一頁地讀，輕輕滑動就能翻頁，還會自動記住你讀到哪裡。你的 PDF 全都留在自己的裝置裡，不會上傳到任何地方。由 deac.online @ worldbuild.io 製作。

@@ -1,0 +1,7 @@
+Un nouveau look, plus chaleureux et plus agréable à lire.
+
+Touche la page pour tout masquer, sauf ton livre.
+
+Tu as supprimé quelque chose par erreur ? Tu peux l'annuler.
+
+Correction d'un bug qui empêchait certains PDF de se rouvrir, et plein d'améliorations d'accessibilité.

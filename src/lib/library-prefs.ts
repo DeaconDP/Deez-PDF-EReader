@@ -4,6 +4,8 @@
  * Pure (no DOM, no storage) so it can be tested with node --test.
  */
 
+import type { MessageKey } from '../i18n/index.ts';
+
 export type LibraryFilter = 'all' | 'unread' | 'reading' | 'finished';
 
 /** The sorts offered. Older builds offered more; those fall back to the default. */
@@ -19,17 +21,17 @@ export const DEFAULT_LIBRARY_PREFS: Readonly<LibraryPrefs> = Object.freeze({
   sort: 'lastOpened-desc',
 });
 
-export const SORT_OPTIONS: ReadonlyArray<{ value: LibrarySort; label: string }> = [
-  { value: 'lastOpened-desc', label: 'Recently opened' },
-  { value: 'dateAdded-desc', label: 'Recently added' },
-  { value: 'name-asc', label: 'Title A–Z' },
+export const SORT_OPTIONS: ReadonlyArray<{ value: LibrarySort; labelKey: MessageKey }> = [
+  { value: 'lastOpened-desc', labelKey: 'sort.recentlyOpened' },
+  { value: 'dateAdded-desc', labelKey: 'sort.recentlyAdded' },
+  { value: 'name-asc', labelKey: 'sort.titleAZ' },
 ];
 
-export const FILTER_OPTIONS: ReadonlyArray<{ value: LibraryFilter; label: string }> = [
-  { value: 'all', label: 'All PDFs' },
-  { value: 'unread', label: 'Not started' },
-  { value: 'reading', label: 'Reading' },
-  { value: 'finished', label: 'Finished' },
+export const FILTER_OPTIONS: ReadonlyArray<{ value: LibraryFilter; labelKey: MessageKey }> = [
+  { value: 'all', labelKey: 'filter.all' },
+  { value: 'unread', labelKey: 'filter.unread' },
+  { value: 'reading', labelKey: 'filter.reading' },
+  { value: 'finished', labelKey: 'filter.finished' },
 ];
 
 /** "Sort & filter" shows only once the shelf holds more than this many PDFs. */

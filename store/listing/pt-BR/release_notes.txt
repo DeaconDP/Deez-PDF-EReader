@@ -1,0 +1,1 @@
+Um visual novinho, mais amigável e fácil de ler. Toque na página para esconder tudo e deixar só o seu livro. Removeu algo sem querer? Desfaça. Corrigimos um erro que impedia alguns PDFs de abrirem de novo e fizemos várias melhorias de acessibilidade.

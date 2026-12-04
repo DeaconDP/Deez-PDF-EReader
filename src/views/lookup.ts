@@ -10,6 +10,7 @@ import { sym } from '../lib/symbols';
 import type { Toaster } from '../components/toast';
 import { WEB_SEARCH_ENABLED, enabledSources, usableSourceFilter, type SourceFilter } from '../lib/lookup/sources';
 import type { PdfMeta } from '../lib/library';
+import { t, type MessageKey } from '../i18n';
 
 export type LookupPanelCallbacks = {
   onPreview: (result: LookupResult, blob: Blob) => void;
@@ -22,11 +23,15 @@ export type LookupPanelOptions = {
   toaster: Toaster;
 };
 
-const SOURCE_LABELS: Record<LookupSource, string> = {
-  archive: 'Internet Archive',
-  gutenberg: 'Gutenberg',
-  web: 'Web',
+const SOURCE_LABEL_KEYS: Record<LookupSource, MessageKey> = {
+  archive: 'lookup.sourceArchive',
+  gutenberg: 'lookup.sourceGutenberg',
+  web: 'lookup.sourceWeb',
 };
+
+function sourceLabel(source: LookupSource): string {
+  return t(SOURCE_LABEL_KEYS[source]);
+}
 
 export function createLookupPanel(
   callbacks: LookupPanelCallbacks,
@@ -39,37 +44,37 @@ export function createLookupPanel(
     <form class="lookup-search-bar" role="search">
       <div class="search-box">
         <span class="search-icon icon" aria-hidden="true">${sym.search}</span>
-        <input type="search" class="lookup-query-input" placeholder="Title, author or topic" aria-label="Search free books and PDFs" enterkeyhint="search" />
+        <input type="search" class="lookup-query-input" placeholder="${t('lookup.placeholder')}" aria-label="${t('lookup.searchLabel')}" enterkeyhint="search" />
       </div>
       <button type="submit" class="btn btn-primary lookup-search-btn">
-        <span class="btn-label">Search</span>
+        <span class="btn-label">${t('lookup.search')}</span>
       </button>
     </form>
 
-    <div class="lookup-filters" role="group" aria-label="Where to look">
-      <button type="button" class="lookup-filter-chip active" data-filter="all" aria-pressed="true">Everywhere</button>
+    <div class="lookup-filters" role="group" aria-label="${t('lookup.whereToLook')}">
+      <button type="button" class="lookup-filter-chip active" data-filter="all" aria-pressed="true">${t('lookup.everywhere')}</button>
       ${enabledSources()
-        .map((source) => `<button type="button" class="lookup-filter-chip" data-filter="${source}" aria-pressed="false">${SOURCE_LABELS[source]}</button>`)
+        .map((source) => `<button type="button" class="lookup-filter-chip" data-filter="${source}" aria-pressed="false">${sourceLabel(source)}</button>`)
         .join('')}
     </div>
-    <p class="lookup-disclaimer">Free and public-domain sources. Preview anything first; only add what you’re allowed to use.</p>
+    <p class="lookup-disclaimer">${t('lookup.disclaimer')}</p>
     <p class="lookup-notice hidden" role="status"></p>
 
     <div class="content-scroll lookup-content">
-      <div class="lookup-results pdf-list hidden" role="list" aria-label="Search results"></div>
+      <div class="lookup-results pdf-list hidden" role="list" aria-label="${t('lookup.resultsLabel')}"></div>
 
       <div class="lookup-empty empty-state hidden">
         <div class="empty-illustration" aria-hidden="true">${pageBuddy('reading', 128)}</div>
-        <p class="empty-message">What do you feel like reading?</p>
-        <p class="empty-hint">Search thousands of free classics, papers and public-domain books.</p>
+        <p class="empty-message">${t('lookup.welcomeTitle')}</p>
+        <p class="empty-hint">${t('lookup.welcomeHint')}</p>
       </div>
 
       <div class="lookup-no-results empty-state hidden">
         <div class="empty-illustration" aria-hidden="true">${pageBuddy('curious', 128)}</div>
-        <p class="empty-message">No PDFs found</p>
-        <p class="empty-hint">Try fewer words, or an author’s surname.</p>
+        <p class="empty-message">${t('lookup.noResultsTitle')}</p>
+        <p class="empty-hint">${t('lookup.noResultsHint')}</p>
         <button type="button" class="btn btn-secondary lookup-retry-btn">
-          <span class="btn-label">Try another search</span>
+          <span class="btn-label">${t('lookup.tryAnother')}</span>
         </button>
       </div>
     </div>
@@ -86,7 +91,7 @@ export function createLookupPanel(
   const noResultsMessage = panel.querySelector('.lookup-no-results .empty-message') as HTMLElement;
   const noResultsHint = panel.querySelector('.lookup-no-results .empty-hint') as HTMLElement;
   function chipLabel(filter: SourceFilter): string {
-    return filter === 'all' ? 'any source' : SOURCE_LABELS[filter];
+    return filter === 'all' ? t('lookup.anySource') : sourceLabel(filter);
   }
   const noticeEl = panel.querySelector('.lookup-notice') as HTMLElement;
   const loadingRoot = options.loadingRoot;
@@ -138,11 +143,13 @@ export function createLookupPanel(
 
     if (items.length === 0) {
       const hiddenByFilter = allResults.length > 0;
-      noResultsMessage.textContent = hiddenByFilter ? `Nothing from ${chipLabel(sourceFilter)}` : 'No PDFs found';
+      noResultsMessage.textContent = hiddenByFilter
+        ? t('lookup.nothingFrom', { source: chipLabel(sourceFilter) })
+        : t('lookup.noResultsTitle');
       noResultsHint.textContent = hiddenByFilter
-        ? `${allResults.length} result${allResults.length === 1 ? '' : 's'} came from other sources.`
-        : 'Try fewer words, or an author’s surname.';
-      retryLabel.textContent = hiddenByFilter ? 'Show all sources' : 'Try another search';
+        ? t('lookup.otherSources', { count: allResults.length })
+        : t('lookup.noResultsHint');
+      retryLabel.textContent = hiddenByFilter ? t('lookup.showAllSources') : t('lookup.tryAnother');
       noResultsState.classList.remove('hidden');
       return;
     }
@@ -163,24 +170,26 @@ export function createLookupPanel(
       const isAdded = addedIds.has(result.id);
 
       const title = escapeHtml(result.title);
-      const addLabel = isAdded ? 'Added to library' : 'Add to library';
+      const addLabel = escapeHtml(
+        t(isAdded ? 'lookup.addedToLibraryLabel' : 'lookup.addToLibraryLabel', { title: result.title }),
+      );
 
       card.setAttribute('role', 'listitem');
       card.innerHTML = `
         <div class="lookup-card-body">
           <p class="lookup-card-title">${title}</p>
           <div class="lookup-card-meta">
-            <span class="lookup-source-badge lookup-source-${result.source}">${SOURCE_LABELS[result.source]}</span>
+            <span class="lookup-source-badge lookup-source-${result.source}">${sourceLabel(result.source)}</span>
             ${authors ? `<span class="lookup-card-authors">${escapeHtml(authors)}</span>` : ''}
           </div>
           ${result.snippet ? `<p class="lookup-snippet">${escapeHtml(result.snippet)}</p>` : ''}
         </div>
         <div class="lookup-card-actions">
-          <button type="button" class="btn btn-secondary btn-small lookup-preview-btn" data-id="${escapeHtml(result.id)}" aria-label="Preview ${title}">
-            <span class="icon" aria-hidden="true">${sym.preview}</span><span class="btn-label">Preview</span>
+          <button type="button" class="btn btn-secondary btn-small lookup-preview-btn" data-id="${escapeHtml(result.id)}" aria-label="${escapeHtml(t('lookup.previewLabel', { title: result.title }))}">
+            <span class="icon" aria-hidden="true">${sym.preview}</span><span class="btn-label">${t('lookup.preview')}</span>
           </button>
-          <button type="button" class="btn ${isAdded ? 'btn-done' : 'btn-primary'} btn-small lookup-add-btn" data-id="${escapeHtml(result.id)}" aria-label="${addLabel}: ${title}" ${isAdded ? 'disabled' : ''}>
-            <span class="icon" aria-hidden="true">${isAdded ? sym.check : sym.add}</span><span class="btn-label">${isAdded ? 'Added' : 'Add'}</span>
+          <button type="button" class="btn ${isAdded ? 'btn-done' : 'btn-primary'} btn-small lookup-add-btn" data-id="${escapeHtml(result.id)}" aria-label="${addLabel}" ${isAdded ? 'disabled' : ''}>
+            <span class="icon" aria-hidden="true">${isAdded ? sym.check : sym.add}</span><span class="btn-label">${isAdded ? t('lookup.added') : t('lookup.add')}</span>
           </button>
         </div>
       `;
@@ -198,7 +207,7 @@ export function createLookupPanel(
   }
 
   async function previewResult(result: LookupResult) {
-    const hideLoading = showLoading(loadingRoot, 'Fetching the preview…');
+    const hideLoading = showLoading(loadingRoot, t('lookup.fetchingPreview'));
     try {
       const { blob } = await fetchPdfFromUrl(result.pdfUrl);
       cachePreviewBlob(result.id, blob);
@@ -212,13 +221,13 @@ export function createLookupPanel(
   }
 
   async function addResult(result: LookupResult) {
-    const hideLoading = showLoading(loadingRoot, 'Adding to your library…');
+    const hideLoading = showLoading(loadingRoot, t('add.adding'));
     try {
       const meta = await addLookupResultToLibrary(result);
       addedIds.add(result.id);
       remember();
       renderResults();
-      showToast(`Added “${meta.name}” to your library`);
+      showToast(t('toast.added', { name: meta.name }));
       callbacks.onAdded(meta);
     } catch (err) {
       showToast(downloadErrorMessage(err), { isError: true });
@@ -231,7 +240,7 @@ export function createLookupPanel(
   async function runSearch() {
     const query = queryInput.value.trim();
     if (!query) {
-      showToast('Type a title, author or topic first.', { isError: true });
+      showToast(t('lookup.typeFirst'), { isError: true });
       queryInput.focus();
       return;
     }
@@ -239,7 +248,7 @@ export function createLookupPanel(
     lastQuery = query;
     lastNotice = '';
     queryInput.blur();
-    const hideLoading = showLoading(loadingRoot, 'Looking through the stacks…');
+    const hideLoading = showLoading(loadingRoot, t('lookup.searching'));
     try {
       const outcome = await searchLookupPdfs({ query });
       allResults = outcome.results;
@@ -247,7 +256,7 @@ export function createLookupPanel(
       if (WEB_SEARCH_ENABLED && outcome.webSearchUnavailable) {
         // Keep the technical reason in the log; show people what it means for them.
         logger.info(`Web search unavailable: ${outcome.webSearchMessage ?? 'unknown reason'}`);
-        lastNotice = 'Web results aren’t available right now, so these come from Internet Archive and Gutenberg.';
+        lastNotice = t('lookup.webUnavailable');
       }
       remember();
 
@@ -308,6 +317,6 @@ let savedSearch: SavedSearch = { query: '', results: [], filter: 'all', addedIds
 
 function downloadErrorMessage(err: unknown): string {
   const restricted = errorCodeOf(err) === ErrorCodes.LIB_003 && /^HTTP 40[13]\b/.test(errorDetailOf(err));
-  return restricted ? 'This one isn’t free to download. Try another result.' : friendlyError(err);
+  return restricted ? t('lookup.notFree') : friendlyError(err);
 }
 

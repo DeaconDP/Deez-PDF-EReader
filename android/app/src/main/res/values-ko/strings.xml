@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Launcher and task-switcher name. "DeezPDF" is the brand and stays untranslated. -->
+    <string name="app_name">DeezPDF</string>
+    <string name="title_activity_main">DeezPDF</string>
+</resources>

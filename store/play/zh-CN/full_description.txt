@@ -1,0 +1,7 @@
+DeezPDF 是一款自带本地书库的 PDF 阅读器。
+
+像 Kindle 一样逐页阅读,轻轻滑动就能翻页,读到哪儿自动帮你记住。
+
+你的所有 PDF 都只保存在自己的设备里,不会上传到任何地方。
+
+由 deac.online @ worldbuild.io 制作

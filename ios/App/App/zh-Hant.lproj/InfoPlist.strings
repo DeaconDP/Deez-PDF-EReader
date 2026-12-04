@@ -1,0 +1,3 @@
+/* App name under the icon. "DeezPDF" stays untranslated. */
+"CFBundleDisplayName" = "DeezPDF 閱讀器";
+"CFBundleName" = "DeezPDF";
