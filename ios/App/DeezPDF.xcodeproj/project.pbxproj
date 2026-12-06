@@ -17,7 +17,39 @@
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
 		A1B2C3D4E5F6071829304A5C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829304A5B /* PrivacyInfo.xcprivacy */; };
+		DE2026112200000000000040 /* BridgeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2026112200000000000001 /* BridgeViewController.swift */; };
+		DE2026112200000000000041 /* DeezNativePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2026112200000000000002 /* DeezNativePlugin.swift */; };
+		DE2026112200000000000042 /* IncomingCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2026112200000000000003 /* IncomingCenter.swift */; };
+		DE2026112200000000000043 /* ReadingIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2026112200000000000004 /* ReadingIntents.swift */; };
+		DE2026112200000000000044 /* ReadingSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2026112200000000000005 /* ReadingSnapshot.swift */; };
+		DE2026112200000000000045 /* ReadingWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2026112200000000000007 /* ReadingWidget.swift */; };
+		DE2026112200000000000046 /* ReadingSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2026112200000000000005 /* ReadingSnapshot.swift */; };
+		DE2026112200000000000031 /* ReadingWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DE2026112200000000000010 /* ReadingWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DE2026112200000000000032 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DE2026112200000000000020;
+			remoteInfo = ReadingWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DE2026112200000000000030 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DE2026112200000000000031 /* ReadingWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
@@ -32,6 +64,16 @@
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
 		A1B2C3D4E5F6071829304A5B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		DE2026112200000000000001 /* BridgeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeViewController.swift; sourceTree = "<group>"; };
+		DE2026112200000000000002 /* DeezNativePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeezNativePlugin.swift; sourceTree = "<group>"; };
+		DE2026112200000000000003 /* IncomingCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IncomingCenter.swift; sourceTree = "<group>"; };
+		DE2026112200000000000004 /* ReadingIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingIntents.swift; sourceTree = "<group>"; };
+		DE2026112200000000000005 /* ReadingSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingSnapshot.swift; sourceTree = "<group>"; };
+		DE2026112200000000000006 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		DE2026112200000000000007 /* ReadingWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingWidget.swift; sourceTree = "<group>"; };
+		DE2026112200000000000008 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DE2026112200000000000009 /* ReadingWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ReadingWidget.entitlements; sourceTree = "<group>"; };
+		DE2026112200000000000010 /* ReadingWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ReadingWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -43,6 +85,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DE2026112200000000000022 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -51,6 +100,8 @@
 			children = (
 				958DCC722DB07C7200EA8C5F /* debug.xcconfig */,
 				504EC3061FED79650016851F /* App */,
+				DE2026112200000000000011 /* Shared */,
+				DE2026112200000000000012 /* ReadingWidget */,
 				504EC3051FED79650016851F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -59,6 +110,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* DeezPDF.app */,
+				DE2026112200000000000010 /* ReadingWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -68,6 +120,11 @@
 			children = (
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
+				DE2026112200000000000001 /* BridgeViewController.swift */,
+				DE2026112200000000000002 /* DeezNativePlugin.swift */,
+				DE2026112200000000000003 /* IncomingCenter.swift */,
+				DE2026112200000000000004 /* ReadingIntents.swift */,
+				DE2026112200000000000006 /* App.entitlements */,
 				D2E0A0012E0A000100D2E0A0 /* SceneDelegate.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
@@ -80,6 +137,24 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		DE2026112200000000000011 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				DE2026112200000000000005 /* ReadingSnapshot.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		DE2026112200000000000012 /* ReadingWidget */ = {
+			isa = PBXGroup;
+			children = (
+				DE2026112200000000000007 /* ReadingWidget.swift */,
+				DE2026112200000000000008 /* Info.plist */,
+				DE2026112200000000000009 /* ReadingWidget.entitlements */,
+			);
+			path = ReadingWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -90,10 +165,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				DE2026112200000000000030 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				DE2026112200000000000033 /* PBXTargetDependency */,
 			);
 			name = DeezPDF;
 			packageProductDependencies = (
@@ -102,6 +179,23 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* DeezPDF.app */;
 			productType = "com.apple.product-type.application";
+		};
+		DE2026112200000000000020 /* ReadingWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DE2026112200000000000024 /* Build configuration list for PBXNativeTarget "ReadingWidget" */;
+			buildPhases = (
+				DE2026112200000000000021 /* Sources */,
+				DE2026112200000000000022 /* Frameworks */,
+				DE2026112200000000000023 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ReadingWidget;
+			productName = ReadingWidget;
+			productReference = DE2026112200000000000010 /* ReadingWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -117,6 +211,9 @@
 						CreatedOnToolsVersion = 9.2;
 						LastSwiftMigration = 1100;
 						ProvisioningStyle = Automatic;
+					};
+					DE2026112200000000000020 = {
+						CreatedOnToolsVersion = 27.2;
 					};
 				};
 			};
@@ -138,6 +235,7 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* DeezPDF */,
+				DE2026112200000000000020 /* ReadingWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -157,6 +255,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DE2026112200000000000023 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -166,10 +271,32 @@
 			files = (
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				D2E0A0022E0A000100D2E0A0 /* SceneDelegate.swift in Sources */,
+				DE2026112200000000000040 /* BridgeViewController.swift in Sources */,
+				DE2026112200000000000041 /* DeezNativePlugin.swift in Sources */,
+				DE2026112200000000000042 /* IncomingCenter.swift in Sources */,
+				DE2026112200000000000043 /* ReadingIntents.swift in Sources */,
+				DE2026112200000000000044 /* ReadingSnapshot.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE2026112200000000000021 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DE2026112200000000000045 /* ReadingWidget.swift in Sources */,
+				DE2026112200000000000046 /* ReadingSnapshot.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DE2026112200000000000033 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DE2026112200000000000020 /* ReadingWidget */;
+			targetProxy = DE2026112200000000000032 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC30B1FED79650016851F /* Main.storyboard */ = {
@@ -318,6 +445,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 16;
 				INFOPLIST_FILE = App/Info.plist;
@@ -342,6 +470,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 16;
 				INFOPLIST_FILE = App/Info.plist;
@@ -357,6 +486,62 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		DE2026112200000000000025 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = ReadingWidget/ReadingWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 16;
+				DEVELOPMENT_TEAM = 3825NK7CQ8;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ReadingWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = online.deac.deezpdf.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			};
+			name = Debug;
+		};
+		DE2026112200000000000026 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = ReadingWidget/ReadingWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 16;
+				DEVELOPMENT_TEAM = 3825NK7CQ8;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ReadingWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = online.deac.deezpdf.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_COMPILATION_MODE = wholemodule;
 			};
 			name = Release;
 		};
@@ -377,6 +562,15 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DE2026112200000000000024 /* Build configuration list for PBXNativeTarget "ReadingWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE2026112200000000000025 /* Debug */,
+				DE2026112200000000000026 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

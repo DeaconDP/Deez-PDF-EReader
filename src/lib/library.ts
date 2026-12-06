@@ -14,6 +14,29 @@ import type { LookupResult } from './lookup/types';
 
 export type PdfMeta = Omit<PdfRecord, 'data'>;
 
+/** Changes other parts of the app mirror (the iOS widget / Siri snapshot in native-bridge.ts). */
+export type LibraryChange =
+  | { type: 'progress'; id: string; currentPage: number; totalPages: number; lastOpened: number }
+  | { type: 'rename'; id: string; name: string }
+  | { type: 'remove'; id: string };
+
+const changeListeners = new Set<(change: LibraryChange) => void>();
+
+export function onLibraryChange(listener: (change: LibraryChange) => void): () => void {
+  changeListeners.add(listener);
+  return () => changeListeners.delete(listener);
+}
+
+function emitLibraryChange(change: LibraryChange) {
+  for (const listener of changeListeners) {
+    try {
+      listener(change);
+    } catch (err) {
+      logger.logError('Library change listener failed', err);
+    }
+  }
+}
+
 export type PdfFilter = 'all' | 'unread' | 'reading' | 'finished';
 
 export type PdfSort =
@@ -223,6 +246,7 @@ export async function renamePdf(id: string, name: string): Promise<void> {
   try {
     await db.pdfs.update(id, { name: trimmed });
     logger.info(`Renamed PDF ${id}: ${record.name} → ${trimmed}`);
+    emitLibraryChange({ type: 'rename', id, name: trimmed });
   } catch (err) {
     throw new AppError(ErrorCodes.DB_001, `rename ${id}`);
   }
@@ -232,6 +256,7 @@ export async function removePdf(id: string): Promise<void> {
   try {
     await db.pdfs.delete(id);
     logger.info(`Removed PDF: ${id}`);
+    emitLibraryChange({ type: 'remove', id });
   } catch (err) {
     throw new AppError(ErrorCodes.DB_001, `remove ${id}`);
   }
@@ -258,12 +283,10 @@ export async function updateProgress(
   currentPage: number,
   totalPages: number
 ): Promise<void> {
+  const lastOpened = Date.now();
   try {
-    await db.pdfs.update(id, {
-      currentPage,
-      totalPages,
-      lastOpened: Date.now(),
-    });
+    await db.pdfs.update(id, { currentPage, totalPages, lastOpened });
+    emitLibraryChange({ type: 'progress', id, currentPage, totalPages, lastOpened });
   } catch (err) {
     throw new AppError(ErrorCodes.DB_001, `update progress ${id}`);
   }

@@ -68,6 +68,15 @@ npm start            # launcher
 
 PDF Lookup / Brave Search env notes stay under Development workflows in-repo (`BRAVE_SEARCH_API_KEY`, `VITE_PDF_SEARCH_URL`). iOS / App Store steps: [docs/ios.md](docs/ios.md). Design tokens and the Nov 2026 refresh: [docs/redesign/README.md](docs/redesign/README.md). Platform matrix: [docs/platforms.md](docs/platforms.md).
 
+## Apple setup
+
+Status of one-time web steps for the iOS capabilities (bundle IDs `online.deac.deezpdf`, `online.deac.deezpdf.widget`):
+
+- [ ] Create App Group `group.online.deac.deezpdf`: https://developer.apple.com/account/resources/identifiers/list/applicationGroup
+- [ ] Tick it on the app ID: https://developer.apple.com/account/resources/identifiers/bundleId/edit/95P968X4Y7
+- [ ] Tick it on the widget ID: https://developer.apple.com/account/resources/identifiers/bundleId/edit/J2KL627JP4
+- [ ] Then re-run `asc-signing profiles ios/App/DeezPDF.xcodeproj --scheme DeezPDF --type development`
+
 ## Credit
 
 Created by [deac.online](https://deac.online) @ [worldbuild.io](https://worldbuild.io)

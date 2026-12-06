@@ -6,12 +6,15 @@ import { initDebugPanel } from './components/debug-panel';
 import { addLookupResultToLibrary } from './lib/library';
 import { logger } from './lib/logger';
 import { initNativeShell } from './lib/native-shell';
+import { initNativeBridge } from './lib/native-bridge';
 import { isAndroid, isNativeApp } from './lib/platform';
 import { ReaderBackStack } from './lib/android-back';
 import type { LookupResult } from './lib/lookup/types';
 
 const app = document.getElementById('app')!;
 let currentView: HTMLElement | null = null;
+/** Library PDF shown in the reader, if any (so a widget tap on the same PDF doesn't reload it). */
+let currentReaderPdfId: string | null = null;
 
 // Android only: system Back in the reader returns to where it was opened from.
 // Escape runs the reader's own back path (it closes an open menu first).
@@ -30,6 +33,7 @@ function mount(view: HTMLElement) {
     currentView.remove();
   }
   currentView = view;
+  if (!view.classList.contains('reader-view')) currentReaderPdfId = null;
   app.classList.toggle('reader-active', view.classList.contains('reader-view'));
   view.classList.add('view-enter');
   view.addEventListener(
@@ -67,6 +71,7 @@ async function openLibraryReader(id: string) {
     },
   });
   mount(view);
+  currentReaderPdfId = id;
   await load();
 }
 
@@ -93,6 +98,7 @@ async function openPreviewReader(
     },
   );
   mount(view);
+  currentReaderPdfId = null;
   await load();
 }
 
@@ -109,6 +115,14 @@ async function boot() {
   await initNativeShell();
   await setupPWA();
   showLibrary();
+  // iOS: PDFs opened from other apps, and the widget / Siri / quick action open requests.
+  await initNativeBridge({
+    openPdf: (id) => {
+      if (currentReaderPdfId === id) return;
+      void openLibraryReader(id);
+    },
+    showLibrary: (toast) => showLibrary({ tab: 'library', toast }),
+  });
 }
 
 boot();

@@ -65,4 +65,12 @@ Export compliance is preconfigured (`ITSAppUsesNonExemptEncryption = false`) bec
 - PDFs stay on-device in IndexedDB — same privacy model as the web app.
 - Regenerate icons/splash assets anytime with `npm run icons`.
 
+### iOS system integration
+
+- **Open in DeezPDF**: the app registers for PDFs (`CFBundleDocumentTypes`, open in place), so it appears in the share sheet and in Files, Mail and Safari. The native side copies the file into Application Support (`IncomingCenter.swift`); the web UI adds it to the library and opens it (`src/lib/native-bridge.ts`).
+- **Continue Reading widget** (`ReadingWidget` extension, iOS 17+): Home Screen small/medium and Lock Screen. The web UI sends a snapshot of the 10 most recent reading positions to the App Group `group.online.deac.deezpdf` (`Shared/ReadingSnapshot.swift`).
+- **Siri / Shortcuts / Spotlight** (iOS 16+): "Continue reading in DeezPDF" and "Open <PDF> in DeezPDF" (`ReadingIntents.swift`), plus a Home Screen quick action.
+- Links: `deezpdf://continue`, `deezpdf://open?id=<pdf id>`, `deezpdf://library`.
+- The app's own Capacitor plugin (`DeezNativePlugin.swift`) is registered by `BridgeViewController.swift` (Main.storyboard's root).
+
 ---
